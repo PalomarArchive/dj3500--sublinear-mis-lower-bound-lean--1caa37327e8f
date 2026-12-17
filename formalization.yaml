@@ -1,0 +1,238 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml (v0.4): repo-root metadata for formalization projects.
+
+version: "v0.4"
+
+project:
+  name: "Estimating the size of a greedy maximal independent set requires n^(4/3-o(1)) adjacency matrix queries"
+  description: >-
+    An independent set in a graph is maximal (an MIS) if no further vertex can be added to it.
+    Scanning the vertices in an order and keeping each vertex that has no previously kept neighbor
+    produces an MIS, the greedy set of the order. In the adjacency-matrix model, a randomized
+    algorithm asks queries of the form "are u and v adjacent?" about an n-vertex graph, and its cost
+    is the expected number of queries. Recent algorithms output an order of the vertices together
+    with an estimate of the size of its greedy set that is accurate up to a factor 1 + eps, using
+    O~(n^(4/3)) queries for any fixed eps > 0. This project formalizes a lower bound that matches
+    them up to a factor n^(o(1)). Fix A > 1 and 0 < delta <= 1/2, and let G_n be the class of
+    n-vertex graphs of maximum degree at most 2 n^(1/3) in which every MIS has at most
+    24 n^(2/3) (ln n)^7 vertices. For all sufficiently large n, every randomized algorithm that, on
+    every graph in G_n, outputs with probability at least 1/2 + delta an order pi and a number
+    between the size of the greedy set of pi and A times this size has expected cost greater than
+    (delta/4) n^(4/3) exp(-25 sqrt(ln n ln ln n)) on some graph in G_n
+    (GreedyMIS.ordered_query_lower_bound); more precisely, greater than
+    (delta/4) n^(4/3-1/(2k)) (ln n)^(-24k) for every integer k with 2 <= k <= sqrt(ln n / ln ln n)
+    (GreedyMIS.ordered_query_lower_bound_explicit). The algorithm may choose the order after all of
+    its queries have been answered, and the decision trees selected by its coins may have unbounded
+    depth. The same bounds hold for estimating the mean size of the greedy set of a uniformly random
+    order (GreedyMIS.mean_query_lower_bound and GreedyMIS.mean_query_lower_bound_explicit). The
+    proof compares two random graphs whose vertices carry hidden labels (a level and a sign); the
+    two graphs differ only in a weak dependence of some edge probabilities on the labels of the
+    endpoints. The greedy scan amplifies this weak dependence into a large difference in the size of
+    the greedy set, while a bound on the Fisher information of the answers shows that it is almost
+    invisible to the queries. The development also proves that both random graphs typically have a
+    maximal independent set of nearly the same size, so this method gives no lower bound for
+    estimating the size of some unspecified MIS; this result is not part of the compared theorems.
+  authors: ["Jakub Tarnawski"]
+  responsible_maintainers: ["Jakub Tarnawski"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Estimating the Size of a Greedy Maximal Independent Set Requires n^{4/3-o(1)} Adjacency Matrix Queries"
+    authors: ["Jakub Tarnawski"]
+    type: "paper"
+    location: "Theorem 1.1, Corollary 1.2 and Proposition 9.1; Appendix A describes the formalization"
+    relationship: "formalizes"
+    note: >-
+      The paper presents the proof of this formalization, with the same construction and the same
+      constants. The formalization was produced from an earlier, unpublished and terse 19-page
+      manuscript, and the paper was then written by tracing the formal proof (see the AI disclosure
+      in the paper and the automation section below). The paper is not yet publicly available; its
+      identifier will be added once it is.
+    author_endorsement: "participated"
+  - title: "Sublinear Metric Steiner Forest via Maximal Independent Set"
+    authors: ["Sepideh Mahabadi", "Mohammad Roghani", "Jakub Tarnawski", "Ali Vakilian"]
+    id: "https://doi.org/10.1137/1.9781611978971.211"
+    type: "paper"
+    relationship: "background"
+    note: "Gives the first sublinear algorithm for estimating the size of a maximal independent set in the adjacency-matrix model: it estimates the size of the greedy set of a random order up to a factor 1 + eps in time O~(n^(3/2)/eps^2)."
+  - title: "Faster Sublinear Maximal Independent Set Size"
+    authors: ["Peter Kiss", "Arash Kooroshnezhad"]
+    id: "https://arxiv.org/abs/2610.03588"
+    type: "paper"
+    relationship: "background"
+    note: "Improves the running time to O~(n^(4/3)/eps^2); the formalized lower bound matches this up to a factor n^(o(1))."
+  - title: "Improved Sublinear Algorithms for Maximal Independent Set and Metric Steiner Forest"
+    authors: ["Sepideh Mahabadi", "Jakub Tarnawski"]
+    id: "https://arxiv.org/abs/2610.06053"
+    type: "paper"
+    relationship: "background"
+    note: "Independently improves the running time to O~(n^(4/3)/eps^2), and states the guarantee explicitly in the form considered here: an order together with an estimate of the size of its greedy set."
+  - title: "Tight Pair Query Lower Bounds for Matching and Earth Mover's Distance"
+    authors: ["Amir Azarmehr", "Soheil Behnezhad", "Mohammad Roghani", "Aviad Rubinstein"]
+    id: "https://arxiv.org/abs/2510.16351"
+    type: "paper"
+    relationship: "background"
+    note: "Its pseudo-edges, which neutralize the information carried by non-edges, are a key ingredient of the proof, which also builds on its hierarchies of levels."
+  - title: "Approximating Maximum Matching Requires Almost Quadratic Time"
+    authors: ["Soheil Behnezhad", "Mohammad Roghani", "Aviad Rubinstein"]
+    location: "Proceedings of the 56th Annual ACM Symposium on Theory of Computing (STOC 2024)"
+    type: "paper"
+    relationship: "background"
+    note: "The proof builds on its hierarchies of levels, in which the advantage of the algorithm decreases at deeper levels; here a single block model with k levels replaces the recursive construction."
+  - title: "Sublinear Time Algorithms and Complexity of Approximate Maximum Matching"
+    authors: ["Soheil Behnezhad", "Mohammad Roghani", "Aviad Rubinstein"]
+    id: "https://doi.org/10.1145/3564246.3585231"
+    type: "paper"
+    relationship: "background"
+    note: "Introduced correlation decay to sublinear lower bounds, with a forest structure of the explored graph; the proof builds on correlation decay and keeps the posterior distribution of the hidden signs on a forest."
+
+related_formalizations: []
+
+classification:
+  arxiv: ["cs.DS", "cs.CC"]
+  msc2020: ["68Q17", "68W20", "05C69", "05C80", "68R10"]
+
+status:
+  scope: >-
+    Complete formalization of all results of the paper: Theorem 1.1 and Corollary 1.2, each in its
+    asymptotic and its explicit form (the four compared theorems), Proposition 9.1, and every lemma
+    used in their proofs, with the same construction and the same constants as the paper.
+    Proposition 9.1 (GreedyMIS.eventually_commonMIS_failure_le and
+    GreedyMIS.eventually_commonZeroQuery_succeeds) is proved in the development but is not part of
+    the compared theorems, since stating it requires the definitions of the two hard distributions.
+    The remarks in the introduction of the paper on upper bounds, on success probability exactly
+    one, and on approximation factors that grow with n are not formalized. We are not aware of
+    previous formalizations of these results.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+  - declaration: "GreedyMIS.ordered_query_lower_bound"
+    file: "GreedyMIS/Main.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator.json"
+    literature_dependencies: []
+  - declaration: "GreedyMIS.ordered_query_lower_bound_explicit"
+    file: "GreedyMIS/Main.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator.json"
+    literature_dependencies: []
+  - declaration: "GreedyMIS.mean_query_lower_bound"
+    file: "GreedyMIS/Main.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator.json"
+    literature_dependencies: []
+  - declaration: "GreedyMIS.mean_query_lower_bound_explicit"
+    file: "GreedyMIS/Main.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator.json"
+    literature_dependencies: []
+  - declaration: "GreedyMIS.eventually_commonMIS_failure_le"
+    file: "GreedyMIS/CommonEstimate.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    literature_dependencies: []
+  - declaration: "GreedyMIS.eventually_commonZeroQuery_succeeds"
+    file: "GreedyMIS/CommonEstimate.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT 6.3 Astra"]
+      framework: "Custom research harness with frontier models from OpenAI, Anthropic, and Google, accessed through GitHub Copilot"
+      prompting_notes: >-
+        Mathematical research phase, before the formalization. The human author had tried to solve
+        the problem for several months with this harness; after GPT 6.3 Astra was added to it, it
+        found the lower bound and wrote a terse 19-page informal manuscript.
+    - method: "agent"
+      models: ["GPT 6.2 Sol"]
+      framework: "GitHub Copilot"
+      prompting_notes: >-
+        Wrote the Lean formalization (the GreedyMIS library) from the 19-page manuscript.
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "GitHub Copilot"
+      prompting_notes: >-
+        Checked the formalization, traced the formal proof and wrote the paper from it. For this
+        registry submission, ported the development to the Lean module system, gathered the
+        definitions used in the statements of the main theorems in GreedyMIS/Statement.lean, and
+        wrote Challenge.lean, Solution.lean, the Comparator configuration, and this metadata file.
+  notes: >-
+    The human author directed the research and the writing; the Lean code was written by AI agents
+    and checked by the Lean kernel and by Comparator.
+
+fidelity:
+  divergences: >-
+    The paper and the formalization use the same model, construction and constants; the paper was
+    written from the formal proof. In the compared statements, a graph on Fin n is a Boolean function
+    on unordered pairs of distinct vertices. A deterministic algorithm is a decision tree whose
+    internal nodes ask a pair and whose leaves carry the output, an order (a permutation of Fin n)
+    and a real estimate; its cost on a graph is the number of queries it asks. A randomized algorithm
+    is a family of such trees indexed by the points of an arbitrary probability space (in any fixed
+    universe), with no bound on the depth of the trees, and with explicit measurability conditions on
+    the cost, the estimate and the order as functions of the coins, which the paper leaves implicit.
+    The success requirement is probability at least 1/2 + delta on every graph of the promise class
+    G_n, and the conclusion is that the expected cost exceeds the bound on some graph of G_n. "For
+    all sufficiently large n" is expressed with Filter.atTop, for fixed A and delta. The class G_n
+    also requires every MIS to have at least n / (2 n^(1/3) + 1) vertices, which follows from the
+    degree bound, as in the paper. Inside the proof, a few definitions are phrased differently from
+    the paper for convenience, as described in the README and in Appendix A of the paper; these do
+    not affect the compared statements.
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["Claude Opus 5.5 (AI agent, through GitHub Copilot)", "GPT 6.3 Astra (AI agent, through GitHub Copilot)"]
+  notes: >-
+    The proofs are machine-checked by the Lean kernel, and Comparator checks that the theorems
+    proved in the development have exactly the statements in Challenge.lean, including all the
+    definitions they mention. Claude Opus 5.5 checked the development (a clean rebuild, a search for
+    sorry and for added axioms, and a replay of the whole development with leanchecker) and traced
+    the formal proof to write the paper, so that the statements and constants of the paper agree with
+    the formalization. Challenge.lean was written by Claude Opus 5.5 by copying the definitions of
+    the development verbatim and documenting them. A separate GPT 6.3 Astra agent, run by the human
+    author, checked the formalization and reported no problems. The human author does not read
+    Lean: he reviewed the natural-language module documentation of Challenge.lean, which states the
+    main theorems in words, but did not check the Lean statements or proofs.
+
+alignment:
+  namespace: "GreedyMIS"
+  statements:
+    - source: "Theorem 1.1 (bound n^(4/3) exp(-25 sqrt(ln n ln ln n)))"
+      lean: "GreedyMIS.ordered_query_lower_bound"
+      module: "Challenge"
+      status: "proved"
+      note: "Proved in GreedyMIS.Main; Solution.lean imports the development, which proves it under the same name."
+    - source: "Theorem 1.1 (explicit bound for every admissible number k of levels)"
+      lean: "GreedyMIS.ordered_query_lower_bound_explicit"
+      module: "Challenge"
+      status: "proved"
+      note: "Proved in GreedyMIS.Main."
+    - source: "Corollary 1.2 (mean target)"
+      lean: "GreedyMIS.mean_query_lower_bound"
+      module: "Challenge"
+      status: "proved"
+      note: "Proved in GreedyMIS.Main."
+    - source: "Corollary 1.2 (mean target, explicit bound)"
+      lean: "GreedyMIS.mean_query_lower_bound_explicit"
+      module: "Challenge"
+      status: "proved"
+      note: "Proved in GreedyMIS.Main."
+    - source: "Proposition 9.1 (a common maximal independent set size)"
+      lean: "GreedyMIS.eventually_commonMIS_failure_le"
+      module: "GreedyMIS.CommonEstimate"
+      status: "proved"
+      note: "Not part of the compared theorems; together with GreedyMIS.eventually_commonZeroQuery_succeeds. Appendix A of the paper lists the declarations for all main steps of the proof."
+    - source: "Proposition 9.1 (a common zero-query answer for the existential target)"
+      lean: "GreedyMIS.eventually_commonZeroQuery_succeeds"
+      module: "GreedyMIS.CommonEstimate"
+      status: "proved"
+      note: "Not part of the compared theorems."
+
+acknowledgements: "Built on Mathlib."
